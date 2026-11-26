@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: transparent;
+  font-family: Arial, sans-serif;
+}
+
+.player {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+}
+
+.music-button {
+  width: 52px;
+  height: 52px;
+  border: 2px solid #F4E2A5;
+  border-radius: 50%;
+  background: #D4AF37;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 12px rgba(0,0,0,.20);
+  transition: transform .2s;
+}
+
+.music-button:active {
+  transform: scale(.92);
+}
+</style>
+</head>
+
+<body>
+
+<div class="player">
+  <button class="music-button" id="musicButton"
+  aria-label="Reproducir música">♫</button>
+</div>
+
+<audio id="music" preload="none">
+  <source
+  src="https://drive.google.com/uc?export=download&id=1Ny2Tw4pY6gVkbUAF17DAnPjEzGd991k7"
+  type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("music");
+const button = document.getElementById("musicButton");
+
+button.addEventListener("click", async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+    } catch (error) {
+      button.textContent = "!";
+      console.error("No se pudo reproducir el audio", error);
+    }
+  } else {
+    music.pause();
+  }
+});
+
+music.addEventListener("play", () => {
+  button.textContent = "Ⅱ";
+});
+
+music.addEventListener("pause", () => {
+  button.textContent = "♫";
+});
+
+music.addEventListener("ended", () => {
+  button.textContent = "♫";
+});
+</script>
+
+</body>
+</html>
